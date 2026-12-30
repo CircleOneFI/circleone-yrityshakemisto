@@ -1,0 +1,98 @@
+name: Release
+
+# Pushing a tag like v0.2.0 builds the plugin zip and makes a draft GitHub
+# release of it. The maintainer signs the zip and publishes the release with
+# bin/sign-release.sh: installed plugins take only a signed zip from the
+# latest published release, and a draft is never offered.
+#
+# Every site installs the release as the site, so the tag must point to a
+# commit on main, and only the publish job, which runs no code from the
+# repository, may write to it.
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the history of main, for the check below
+          persist-credentials: false
+
+      - name: Check that the tag points to a commit on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME points to $GITHUB_SHA, which is not on main. Push main first and tag a commit on it."
+            exit 1
+          fi
+
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Check that the tag matches every version number
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          header="$(sed -n 's/^ \* Version: *//p' circleone-yrityshakemisto.php)"
+          constant="$(sed -n "s/^define( 'COYH_VERSION', '\(.*\)' );$/\1/p" circleone-yrityshakemisto.php)"
+          stable="$(sed -n 's/^Stable tag: *//p' readme.txt)"
+          package="$(sed -n 's/^\t"version": "\(.*\)",$/\1/p' package.json)"
+          for found in "$header" "$constant" "$stable" "$package"; do
+            if [ "$version" != "$found" ]; then
+              echo "::error::Tag $GITHUB_REF_NAME must match the plugin header ($header), COYH_VERSION ($constant), the readme.txt stable tag ($stable) and package.json ($package)."
+              exit 1
+            fi
+          done
+
+      - name: Run tests
+        run: php -d error_reporting=E_ALL tests/run.php
+
+      - name: Build the zip
+        run: bin/build-zip.sh
+
+      - name: Take the release notes from readme.txt
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v heading="= $version =" '
+            $0 == heading { found = 1; next }
+            found && /^=/ { exit }
+            found { print }
+          ' readme.txt > release-notes.md
+          cat release-notes.md
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: |
+            circleone-yrityshakemisto.zip
+            release-notes.md
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+
+      - name: Make the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" circleone-yrityshakemisto.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --draft \
+            --title "$GITHUB_REF_NAME" \
+            --notes-file release-notes.md

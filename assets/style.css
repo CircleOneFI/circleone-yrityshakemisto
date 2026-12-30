@@ -1,0 +1,394 @@
+/*
+ * Styles of the directory. A theme gives the block its look by setting the
+ * --yrityshakemisto-* properties on any ancestor of the block, for example
+ * body. They are read once, below; README.md lists them.
+ */
+.yrityshakemisto {
+	--_yh-accent: var(--yrityshakemisto-accent, #d8e9fc);
+	--_yh-accent-text: var(--yrityshakemisto-accent-text, #002b4f);
+	--_yh-control: var(--yrityshakemisto-control, #f7f8f9);
+	--_yh-control-hover: var(--yrityshakemisto-control-hover, #eef3fc);
+	--_yh-control-text: var(--yrityshakemisto-control-text, #002b4f);
+	--_yh-surface: var(--yrityshakemisto-surface, #f4f4f4);
+	--_yh-current: var(--yrityshakemisto-current, #d8e9fc);
+	--_yh-border: var(--yrityshakemisto-border, #6b7785);
+	--_yh-line: var(--yrityshakemisto-line, #d5dadf);
+	--_yh-focus: var(--yrityshakemisto-focus, #002b4f);
+	--_yh-radius: var(--yrityshakemisto-radius, 5px);
+	--_yh-font-size: var(--yrityshakemisto-font-size, 0.9em);
+}
+
+.yrityshakemisto [hidden] {
+	display: none !important;
+}
+
+.yrityshakemisto :is(a, button, input, select, [tabindex]):focus-visible {
+	outline: 3px solid var(--_yh-focus);
+	outline-offset: 2px;
+}
+
+.yrityshakemisto__hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.yrityshakemisto :is(button, input, select) {
+	font: inherit;
+}
+
+.yrityshakemisto :is(input[type="search"], select) {
+	padding: 0.5em 0.75em;
+	border: 1px solid var(--_yh-border);
+	border-radius: var(--_yh-radius);
+	background: #fff;
+	color: #000;
+}
+
+/* ------------------------------------------------------------ tabs */
+
+.yrityshakemisto__tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em;
+	margin-block-end: 1.5em;
+	border-block-end: 1px solid var(--_yh-border);
+}
+
+.yrityshakemisto__tabs button {
+	padding: 0.6em 1.2em;
+	border: 1px solid transparent;
+	border-block-end: 0;
+	border-radius: var(--_yh-radius) var(--_yh-radius) 0 0;
+	background: var(--_yh-control);
+	color: var(--_yh-control-text);
+	cursor: pointer;
+}
+
+.yrityshakemisto__tabs button:hover {
+	background: var(--_yh-control-hover);
+	color: var(--_yh-control-text);
+}
+
+.yrityshakemisto__tabs button[aria-selected="true"] {
+	border-color: var(--_yh-border);
+	background: var(--_yh-accent);
+	color: var(--_yh-accent-text);
+	font-weight: 600;
+}
+
+/* ------------------------------------------------------------ service search */
+
+.yrityshakemisto__services {
+	display: grid;
+	grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+	gap: 1.5em;
+	align-items: start;
+}
+
+.yrityshakemisto__tree,
+.yrityshakemisto__tree ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.yrityshakemisto__tree {
+	background: var(--_yh-surface);
+	color: var(--_yh-control-text);
+}
+
+.yrityshakemisto__tree li {
+	margin: 0;
+	outline: none;
+}
+
+.yrityshakemisto__service {
+	display: block;
+	padding: 0.35em 0.75em;
+}
+
+.yrityshakemisto__tree > li > .yrityshakemisto__service {
+	font-weight: 600;
+}
+
+.yrityshakemisto__tree ul .yrityshakemisto__service {
+	padding-inline-start: 2.4em;
+}
+
+.yrityshakemisto__tree ul ul .yrityshakemisto__service {
+	padding-inline-start: 3.6em;
+}
+
+.yrityshakemisto__tree [role="treeitem"] > .yrityshakemisto__service {
+	cursor: pointer;
+}
+
+.yrityshakemisto__tree [role="treeitem"] > .yrityshakemisto__service:hover {
+	background: var(--_yh-control-hover);
+}
+
+.yrityshakemisto__tree [aria-selected="true"] > .yrityshakemisto__service {
+	background: var(--_yh-current);
+	color: var(--_yh-accent-text);
+	text-decoration: underline;
+}
+
+.yrityshakemisto__tree li:focus-visible {
+	outline: none;
+}
+
+.yrityshakemisto__tree li:focus-visible > .yrityshakemisto__service {
+	outline: 3px solid var(--_yh-focus);
+	outline-offset: -3px;
+}
+
+.yrityshakemisto__tree [aria-expanded] > .yrityshakemisto__service::before {
+	content: "";
+	display: inline-block;
+	width: 0.4em;
+	height: 0.4em;
+	margin-inline-end: 0.6em;
+	border: solid currentcolor;
+	border-width: 2px 2px 0 0;
+	transform: rotate(45deg);
+	vertical-align: 0.15em;
+}
+
+.yrityshakemisto__tree [aria-expanded="true"] > .yrityshakemisto__service::before {
+	transform: rotate(135deg);
+}
+
+.yrityshakemisto__tree [aria-expanded="false"] > ul {
+	display: none;
+}
+
+.yrityshakemisto__select {
+	display: none;
+	width: 100%;
+}
+
+.yrityshakemisto__card {
+	margin-block: 1em;
+	padding: 1em;
+	border-radius: var(--_yh-radius);
+	background: var(--_yh-surface);
+	font-size: var(--_yh-font-size);
+}
+
+.yrityshakemisto__card header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0 1em;
+	margin-block-end: 0.75em;
+	border-block-end: 1px solid var(--_yh-border);
+}
+
+.yrityshakemisto__card :is(h4, p) {
+	margin: 0 0 0.25em;
+}
+
+.yrityshakemisto__card dl {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	gap: 0.25em 1em;
+	margin: 0;
+}
+
+.yrityshakemisto__card dt {
+	font-weight: 600;
+}
+
+.yrityshakemisto__card dd {
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------ company search */
+
+.yrityshakemisto__search label {
+	display: block;
+	margin-block-end: 0.25em;
+	font-weight: 600;
+}
+
+.yrityshakemisto__search input {
+	width: 100%;
+	max-width: 30rem;
+}
+
+.yrityshakemisto__columns {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	margin: 1em 0;
+	padding: 0;
+	border: 0;
+	font-size: var(--_yh-font-size);
+}
+
+.yrityshakemisto__columns legend {
+	margin-block-end: 0.25em;
+	padding: 0;
+	font-weight: 600;
+}
+
+.yrityshakemisto__columns label {
+	padding: 0.35em 0.9em;
+	border-radius: 1em;
+	background: var(--_yh-control);
+	color: var(--_yh-control-text);
+	cursor: pointer;
+}
+
+.yrityshakemisto__columns label:hover {
+	background: var(--_yh-control-hover);
+}
+
+.yrityshakemisto__columns label:has(:checked) {
+	background: var(--_yh-accent);
+	color: var(--_yh-accent-text);
+}
+
+.yrityshakemisto__scroll {
+	position: relative; /* keeps the hidden notes of the links inside the scrolled area */
+	overflow-x: auto;
+	font-size: var(--_yh-font-size);
+}
+
+.yrityshakemisto table {
+	width: 100%;
+	margin: 0;
+	border-collapse: collapse;
+}
+
+.yrityshakemisto :is(th, td) {
+	padding: 0.5em 0.75em;
+	border: 0;
+	border-block-end: 1px solid var(--_yh-line);
+	text-align: start;
+	vertical-align: top;
+}
+
+.yrityshakemisto thead th {
+	background: var(--_yh-control);
+	color: var(--_yh-control-text);
+	vertical-align: middle;
+	white-space: nowrap;
+}
+
+.yrityshakemisto__sort {
+	padding: 0.25em 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-weight: inherit;
+	cursor: pointer;
+}
+
+.yrityshakemisto__sort:is(:hover, :focus) {
+	background: none;
+	color: inherit;
+	text-decoration: underline;
+}
+
+.yrityshakemisto__sort::after {
+	content: "\2195" / "";
+	display: inline-block;
+	width: 1em;
+	margin-inline-start: 0.35em;
+	opacity: 0.6;
+}
+
+.yrityshakemisto [aria-sort] .yrityshakemisto__sort::after {
+	opacity: 1;
+}
+
+.yrityshakemisto [aria-sort="ascending"] .yrityshakemisto__sort::after {
+	content: "\2191" / "";
+}
+
+.yrityshakemisto [aria-sort="descending"] .yrityshakemisto__sort::after {
+	content: "\2193" / "";
+}
+
+.yrityshakemisto td.yrityshakemisto__number {
+	text-align: end;
+}
+
+.yrityshakemisto :is(.yrityshakemisto__number, .yrityshakemisto__code) {
+	white-space: nowrap;
+}
+
+.yrityshakemisto__actions {
+	display: flex;
+	gap: 0.25em;
+}
+
+.yrityshakemisto__action {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 28px;
+	min-height: 28px;
+}
+
+.yrityshakemisto__pagination {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5em;
+	margin-block-start: 1em;
+}
+
+.yrityshakemisto__pagination button {
+	padding: 0.5em 1em;
+	border: 0;
+	border-radius: var(--_yh-radius);
+	background: var(--_yh-accent);
+	color: var(--_yh-accent-text);
+	cursor: pointer;
+}
+
+.yrityshakemisto__pagination button:is(:hover, :focus) {
+	background: var(--_yh-control-hover);
+	color: var(--_yh-control-text);
+}
+
+.yrityshakemisto__pagination button[aria-disabled="true"] {
+	background: var(--_yh-control);
+	color: var(--_yh-control-text);
+	cursor: default;
+	opacity: 0.6;
+}
+
+.yrityshakemisto__pagination label {
+	margin-inline-start: auto;
+}
+
+@media (max-width: 767px) {
+	.yrityshakemisto__services {
+		display: block;
+	}
+
+	.yrityshakemisto.is-interactive .yrityshakemisto__tree {
+		display: none;
+	}
+
+	.yrityshakemisto__select {
+		display: block;
+	}
+
+	.yrityshakemisto__listing {
+		margin-block-start: 1.5em;
+	}
+
+	.yrityshakemisto__pagination label {
+		margin-inline-start: 0;
+	}
+}

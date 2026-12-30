@@ -1,0 +1,12 @@
+{
+	"name": "circleone-yrityshakemisto",
+	"version": "0.1.1",
+	"description": "WordPress plugin: a public directory of the companies of an area, by service and as a searchable table.",
+	"author": "CircleOne / Teemu Jönkkäri",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"scripts": {
+		"test:php": "php tests/run.php",
+		"plugin-zip": "bin/build-zip.sh"
+	}
+}

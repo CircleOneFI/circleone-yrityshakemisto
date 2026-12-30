@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+.claude/
+.vscode/
+.cursor/
+
+# Dependencies
+vendor/
+
+# Build output
+/circleone-yrityshakemisto.zip

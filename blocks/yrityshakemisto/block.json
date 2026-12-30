@@ -1,0 +1,31 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "circleone/yrityshakemisto",
+	"title": "Yrityshakemisto",
+	"category": "widgets",
+	"icon": "building",
+	"description": "Alueen yritykset palveluittain ja hakutaulukkona.",
+	"keywords": ["yritys", "palvelu", "hakemisto"],
+	"textdomain": "circleone-yrityshakemisto",
+	"attributes": {
+		"view": {
+			"type": "string",
+			"enum": ["both", "services", "companies"],
+			"default": "both"
+		},
+		"columns": {
+			"type": "array",
+			"items": { "type": "string" },
+			"default": ["actions", "business_id", "industry", "services"]
+		}
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": ["wide", "full"]
+	},
+	"editorScript": "coyh-editor",
+	"style": "coyh-style",
+	"viewScript": "coyh-view"
+}
