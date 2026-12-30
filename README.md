@@ -78,7 +78,7 @@ Hakemisto näyttää vain julkaistut yritykset. Julkisia ovat kaikki yrityksen k
 | `/wp-json/circleone-yrityshakemisto/v1/services` | Palvelupuu ja yritysten määrät |
 | `/wp-json/circleone-yrityshakemisto/v1/industries` | Toimialat |
 
-Reitit ovat avoimia ja vain lukua varten. Sisältötyypit eivät ole WordPressin omassa rajapinnassa (`/wp/v2`), koska se näyttäisi myös yritysten käyttäjätilit. Salasanalla suojattu yritys ei ole julkinen. Muistiinpanojen lyhytkoodeja ei suoriteta.
+Reitit ovat avoimia ja vain lukua varten. Sisältötyypit eivät ole WordPressin omassa rajapinnassa (`/wp/v2`), koska se näyttäisi myös yritysten käyttäjätilit. Salasanalla suojattu yritys ei ole julkinen. Yritysten tietoihin kirjoitettuja lyhytkoodeja ei suoriteta.
 
 Tiedot ovat välimuistissa enintään 12 tuntia. Välimuisti tyhjenee aina, kun yritys, palvelu tai toimiala tallennetaan tai poistetaan. Jos muutat kenttiä suoraan tietokantaan tai skriptillä, tyhjennä se komennolla `wp transient delete coyh_model`.
 

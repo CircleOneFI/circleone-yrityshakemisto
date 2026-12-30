@@ -4,7 +4,7 @@
  * Plugin Name:       CircleOne Yrityshakemisto
  * Plugin URI:        https://github.com/CircleOneFI/circleone-yrityshakemisto
  * Description:       Alueen yritysten hakemisto: palveluhaku, yrityshaku ja yritysten omat tunnukset tietojen päivittämiseen.
- * Version:           0.1.1
+ * Version:           0.1.2
  * Requires at least: 7.1
  * Requires PHP:      8.4
  * Author:            CircleOne
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COYH_VERSION', '0.1.1' );
+define( 'COYH_VERSION', '0.1.2' );
 define( 'COYH_FILE', __FILE__ );
 define( 'COYH_DIR', __DIR__ );
 

@@ -123,3 +123,15 @@ test(
 		assert_contains( 'data-value="1250000"', $html );
 	}
 );
+
+test(
+	'lohko: yrityksen kirjoittama lyhytkoodi on pelkkää tekstiä',
+	function () {
+		$ids  = small_site();
+		$code = '[lyhytkoodi a="1"]';
+		company( "Koodi $code", array_merge( full_fields( $ids['industry'], array( $ids['sub'] ) ), array_fill_keys( array( 'business_id', 'phone_number', 'email_address', 'website', 'address', 'description', 'market_area' ), $code ) ) );
+		$html = render_block( Coyh_Block::NAME );
+		assert_same( 0, preg_match( '/[\[\]]/', $html ) );
+		assert_contains( 'Koodi [lyhytkoodi', html_entity_decode( $html, ENT_QUOTES ) );
+	}
+);

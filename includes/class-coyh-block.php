@@ -98,6 +98,8 @@ final class Coyh_Block {
 			$html .= 'companies' === $view ? '' : self::services_panel( $id, $companies );
 			$html .= 'services' === $view ? '' : self::companies_panel( $id, $companies, $columns );
 		}
+		// WordPress runs shortcodes over the finished page, so one that a company wrote in its details must not look like one.
+		$html = str_replace( array( '[', ']' ), array( '&#091;', '&#093;' ), $html );
 		return "<div $wrapper>$html</div>";
 	}
 

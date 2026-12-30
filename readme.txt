@@ -4,7 +4,7 @@ Tags: yritykset, hakemisto, palvelut
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.1.1
+Stable tag: 0.1.2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,9 @@ Alueen yritysten hakemisto: palveluhaku, yrityshaku ja yritysten omat tunnukset.
 Vaatii Advanced Custom Fields Pron.
 
 == Changelog ==
+
+= 0.1.2 =
+* Yrityksen tietoihin kirjoitettua lyhytkoodia ei suoriteta sivulla.
 
 = 0.1.1 =
 * Yritysten käyttäjätilit eivät enää näy WordPressin avoimessa rajapinnassa.
