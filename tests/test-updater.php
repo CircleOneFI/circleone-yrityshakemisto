@@ -74,3 +74,23 @@ test(
 		assert_same( false, updater_with_release()->verify_download( false, 'https://example.test/muu.zip' ), 'other plugins are left to WordPress' );
 	}
 );
+
+test(
+	'päivitys: Tarkista uudelleen hakee julkaisun heti, vaikka edellinen haku epäonnistui',
+	function () {
+		$updater = updater_with_release();
+		$github  = $GLOBALS['coyh_test_http'];
+		$updater->register();
+		$check = static fn() => $updater->check( false, array(), COYH_TEST_BASE );
+
+		$GLOBALS['coyh_test_http'] = array();
+		assert_same( false, $check() );
+		$GLOBALS['coyh_test_http'] = $github;
+		do_action( 'load-update-core.php' ); // phpcs:ignore WordPress.NamingConventions.ValidHookName -- WordPress's name
+		assert_same( false, $check(), 'an ordinary visit keeps the cache' );
+		$_GET['force-check'] = '1';
+		do_action( 'load-update-core.php' ); // phpcs:ignore WordPress.NamingConventions.ValidHookName -- WordPress's name
+		unset( $_GET['force-check'] );
+		assert_same( '0.2.0', $check()['version'] );
+	}
+);

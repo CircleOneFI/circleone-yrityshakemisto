@@ -28,9 +28,9 @@ test(
 test(
 	'vaatimukset: liian vanhassa WordPressissä vain ilmoitus',
 	function () {
-		$output = in_new_process( '$GLOBALS["coyh_test_wp_version"] = "7.0.2"; ', 'var_dump( class_exists( "Coyh_Directory" ) ); do_action( "plugins_loaded" ); do_action( "init" ); echo admin_notices();' );
+		$output = in_new_process( '$GLOBALS["coyh_test_wp_version"] = "7.1.9"; ', 'var_dump( class_exists( "Coyh_Directory" ) ); do_action( "plugins_loaded" ); do_action( "init" ); echo admin_notices();' );
 		assert_contains( 'bool(false)', $output );
-		assert_contains( 'vaatii WordPressin version 7.1', $output );
+		assert_contains( 'vaatii WordPressin version 7.2', $output );
 	}
 );
 

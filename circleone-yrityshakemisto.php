@@ -4,8 +4,8 @@
  * Plugin Name:       CircleOne Yrityshakemisto
  * Plugin URI:        https://github.com/CircleOneFI/circleone-yrityshakemisto
  * Description:       Alueen yritysten hakemisto: palveluhaku, yrityshaku ja yritysten omat tunnukset tietojen päivittämiseen.
- * Version:           0.1.2
- * Requires at least: 7.1
+ * Version:           0.1.3
+ * Requires at least: 7.2
  * Requires PHP:      8.4
  * Author:            CircleOne
  * Author URI:        https://circleone.fi/
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'COYH_VERSION', '0.1.2' );
+define( 'COYH_VERSION', '0.1.3' );
 define( 'COYH_FILE', __FILE__ );
 define( 'COYH_DIR', __DIR__ );
 
@@ -58,14 +58,14 @@ function coyh_notice( $message, $type = 'error' ) {
 
 /** Too old WordPress or PHP: only a notice, and no other file is loaded. */
 function coyh_platform_is_supported() {
-	return is_wp_version_compatible( '7.1' ) && is_php_version_compatible( '8.4' );
+	return is_wp_version_compatible( '7.2' ) && is_php_version_compatible( '8.4' );
 }
 
 if ( ! coyh_platform_is_supported() ) {
 	add_action(
 		'init',
 		static function () {
-			coyh_notice( __( 'lisäosa vaatii WordPressin version 7.1 ja PHP:n version 8.4 tai uudemmat. Lisäosa ei ole toiminnassa.', 'circleone-yrityshakemisto' ) );
+			coyh_notice( __( 'lisäosa vaatii WordPressin version 7.2 ja PHP:n version 8.4 tai uudemmat. Lisäosa ei ole toiminnassa.', 'circleone-yrityshakemisto' ) );
 		}
 	);
 	return;

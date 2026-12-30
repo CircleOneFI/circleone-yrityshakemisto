@@ -70,8 +70,10 @@ final class Coyh_Updater {
 		add_filter( 'update_plugins_github.com', array( $this, 'check' ), 10, 3 );
 		add_filter( 'plugins_api', array( $this, 'details' ), 10, 3 );
 		add_filter( 'upgrader_pre_download', array( $this, 'verify_download' ), 10, 4 );
-		// "Check again" on the Updates page clears WordPress's own result; follow it.
+		// WordPress clears its own result after an update; follow it.
 		add_action( 'delete_site_transient_update_plugins', array( $this, 'forget' ) );
+		// Before wp_update_plugins(), which runs on the same hook at 10.
+		add_action( 'load-update-core.php', array( $this, 'check_again' ), 5 );
 	}
 
 	/**
@@ -176,6 +178,13 @@ final class Coyh_Updater {
 		$running = (string) preg_replace( '/-.*$/', '', get_bloginfo( 'version' ) );
 
 		return '' !== $tested && str_starts_with( $running, $tested . '.' ) ? $running : $tested;
+	}
+
+	/** "Check again" on the Updates page: WordPress asks about plugins again but clears nothing. */
+	public function check_again(): void {
+		if ( ! empty( $_GET['force-check'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- WordPress's own link has no nonce, and this only drops a cache
+			$this->forget();
+		}
 	}
 
 	public function forget(): void {

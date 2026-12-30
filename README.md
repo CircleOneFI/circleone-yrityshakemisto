@@ -20,7 +20,7 @@ WordPress-lisäosa, joka julkaisee alueen yritykset hakemistona kunnan tai yrity
 
 | Vaatimus | Versio |
 |---|---|
-| WordPress | 7.1 tai uudempi |
+| WordPress | 7.2 tai uudempi |
 | PHP | 8.4 tai uudempi |
 | Advanced Custom Fields Pro | Pakollinen |
 

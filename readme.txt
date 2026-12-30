@@ -1,10 +1,10 @@
 === CircleOne Yrityshakemisto ===
 Contributors: teemujonkkari
 Tags: yritykset, hakemisto, palvelut
-Requires at least: 7.1
+Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.4
-Stable tag: 0.1.2
+Stable tag: 0.1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,10 @@ Alueen yritysten hakemisto: palveluhaku, yrityshaku ja yritysten omat tunnukset.
 Vaatii Advanced Custom Fields Pron.
 
 == Changelog ==
+
+= 0.1.3 =
+* Vaatii WordPressin version 7.2.
+* Päivitykset-sivun "Tarkista uudelleen" hakee uusimman julkaisun heti eikä enintään tunnin viiveellä.
 
 = 0.1.2 =
 * Yrityksen tietoihin kirjoitettua lyhytkoodia ei suoriteta sivulla.

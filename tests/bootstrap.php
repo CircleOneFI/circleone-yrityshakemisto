@@ -141,7 +141,7 @@ function wp_unique_id( $prefix = '' ) {
 	return $prefix . ( ++$GLOBALS['wpt']['uniqid'] );
 }
 function get_bloginfo( $show = '' ) {
-	return 'version' === $show ? ( $GLOBALS['coyh_test_wp_version'] ?? '7.1' ) : 'Testikunta';
+	return 'version' === $show ? ( $GLOBALS['coyh_test_wp_version'] ?? '7.2' ) : 'Testikunta';
 }
 function is_wp_version_compatible( $required ) {
 	return version_compare( get_bloginfo( 'version' ), $required, '>=' );
