@@ -151,7 +151,7 @@ Testidata Local-sivustolle: `wp eval-file dev/seed.php`, poisto `wp eval-file de
 1. Vaihda versionumero neljään paikkaan: `circleone-yrityshakemisto.php` (rivi `Version` ja vakio `COYH_VERSION`), `readme.txt` (rivi `Stable tag`) ja `package.json`.
 2. Kirjaa muutokset tiedoston `readme.txt` osioon Changelog.
 3. Tee commit ja työnnä versiotagi: `git tag v0.1.0 && git push origin main v0.1.0`.
-4. Kun työnkulku Release on valmis, allekirjoita ja julkaise: `bin/sign-release.sh v0.1.0`.
+4. Kun työnkulku Release on valmis, allekirjoita ja julkaise: `bin/sign-release.sh v0.1.0`. Skripti poistaa samalla kolmea uusinta vanhemmat julkaisut. Niiden tagit säilyvät.
 
 ## Poisto
 
